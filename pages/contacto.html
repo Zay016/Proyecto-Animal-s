@@ -4,31 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Somos una veterinaria y pet shop, con centro de urgencia y productos">
+    <meta name="description" content="Veterinaria y pet shop con atención 24 hs, internación, cirugía y especialistas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../css/styles.css">
-    <link rel="shortcut icon" href="../img/logo.png">
-    <title>Animal´s</title>
+    <link rel="icon" href="../img/logo.png">
+    <title>Contacto | Animal's</title>
 </head>
 
 <body>
-    <header>  
-        <img src="../img/logo.png" alt="Logo de Animal's" class="icon">  
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">  
-        <label for="menu-toggle" class="menu-icon">  
-            <span class="bar"></span>  
-            <span class="bar"></span>  
-            <span class="bar"></span>  
-        </label>  
-        <nav>  
-            <ul class="textohead">  
-                <li><a href="../index.html">Nosotros</a></li>  
-                <li><a href="./especialidades.html">Especialidades</a></li>  
-                <li><a href="./productos.html">Productos</a></li>  
-                <li><a href="./clientes.html">Clientes</a></li>  
-                <li><a href="./contacto.html">Contacto</a></li>  
-            </ul>  
-        </nav>  
-    </header> 
+
+    <header class="header">
+        <div class="contenedor header__barra">
+            <a href="../index.html" class="header__logo">
+                <img src="../img/logo.png" alt="Animal's veterinaria y pet shop">
+            </a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-icon" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </label>
+            <nav class="header__nav">
+                <ul>
+                    <li><a href="../index.html">Nosotros</a></li>
+                    <li><a href="./especialidades.html">Especialidades</a></li>
+                    <li><a href="./productos.html">Productos</a></li>
+                    <li><a href="./clientes.html">Clientes</a></li>
+                    <li class="nav-boton"><a href="./contacto.html" aria-current="page">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
     <main>
 
         <section class="contactos">  
@@ -94,37 +102,38 @@
     </main>
 
     <footer class="footer">
-        <ul classe="social-icon">
-            <section class="sera">
-                <li class="icon-elem">
-                    <img src="../img/instagram.png" alt="logo instagram" class="icon">
-                </li>
-                <li class="icon-elem">
-                    <img src="../img/whatsapp.png" alt="logo whatsapp" class="icon">
-                </li>
-                <li class="icon-elem">
-                    <img src="../img/correo.png" alt="logo correo" class="icon">
-                </li>
-            </section>
-        </ul>
-        <ul class="menu">
-            <li class="menu-elem">
-                <a href="" class="menu-icon">Inicio</a>
-            </li>
-            <li class="menu-elem">
-                <a href="" class="menu-icon">Equipo</a>
-            </li>
-            <li class="menu-elem">
-                <a href="" class="menu-icon">Contacto</a>
-            </li>
-            <li class="menu-elem">
-                <a href="" class="menu-icon"> video</a>
-            </li>
-            <li class="menu-elem">
-                <a href="" class="menu-icon"> Sobre Nosotros</a>
-            </li>
-        </ul>
-        <p class="text">@Año | Todos los derechos recervados</p>
+        <div class="contenedor footer__grilla">
+            <div class="footer__marca">
+                <img src="../img/logo.png" alt="Animal's" class="footer__logo">
+                <p>Veterinaria y pet shop. Atención clínica, internación y urgencias las 24 horas, los 365 días
+                    del año.</p>
+                <ul class="footer__redes">
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><img
+                                src="../img/instagram.png" alt=""></a></li>
+                    <li><a href="./contacto.html" aria-label="WhatsApp"><img src="../img/whatsapp.png" alt=""></a></li>
+                    <li><a href="./contacto.html#formulario" aria-label="Correo"><img src="../img/correo.png" alt=""></a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Secciones</h3>
+                <ul class="footer__links">
+                    <li><a href="../index.html">Nosotros</a></li>
+                    <li><a href="./especialidades.html">Especialidades</a></li>
+                    <li><a href="./productos.html">Productos</a></li>
+                    <li><a href="./clientes.html">Clientes</a></li>
+                    <li><a href="./contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Visitanos</h3>
+                <ul class="footer__datos">
+                    <li>Sucursal Av. Belgrano</li>
+                    <li>Abierto las 24 hs, los 365 días</li>
+                    <li>Envíos de productos a CABA</li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer__copy">© 2024 Animal's · Todos los derechos reservados</p>
     </footer>
 </body>
 

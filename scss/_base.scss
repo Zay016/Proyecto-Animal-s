@@ -1,10 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Pre:wght@400..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,900;0,1000;1,1000&family=Outfit:wght@500&family=Signika+Negative:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans:wght@400;500;600&display=swap");
 
-body {
-    font-family: "Noto Sans", sans-serif;
-    background: linear-gradient(90deg, rgba(231, 246, 248, 0.418) 35%, rgb(202, 234, 253) 70%);
-}
+// ---------- colores ----------
+$azul: #3482db;
+$azul-oscuro: #1f5fa8;
+$azul-claro: #e8f2fc;
+$amarillo: #f2b83b;
+$oscuro: #2b2d33;
+$gris: #5d6470;
+$gris-claro: #f4f6f9;
+$blanco: #fff;
 
+// ---------- tipografia ----------
+$fuente-titulos: "Nunito", "Segoe UI", sans-serif;
+$fuente-texto: "Noto Sans", "Segoe UI", Arial, sans-serif;
+
+// ---------- medidas ----------
+$ancho-max: 1150px;
+$radio: 18px;
+$sombra: 0 10px 30px rgba(31, 61, 102, 0.12);
+$sombra-hover: 0 18px 40px rgba(31, 61, 102, 0.2);
+$celu: 755px;
+$tablet: 1000px;
+
+// variables viejas que todavia usan algunas paginas (las saco cuando termine de pasarlas)
 $color-principal: #3e3e3ffd;
 $color-secundario: #3482db;
 $colo-variante: #fff;
@@ -19,4 +37,207 @@ $margin: 100px;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: $fuente-texto;
+    color: $oscuro;
+    line-height: 1.65;
+    background: $blanco;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-family: $fuente-titulos;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+}
+
+// contenedor centrado que usan todas las paginas
+.contenedor {
+    width: min(100% - 40px, $ancho-max);
+    margin-inline: auto;
+}
+
+.seccion {
+    padding: 80px 0;
+
+    &--gris {
+        background: $gris-claro;
+    }
+
+    &--azul {
+        background: linear-gradient(135deg, $azul-claro, #f7fbff);
+    }
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 45px;
+
+    span {
+        display: inline-block;
+        color: $azul;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    h2 {
+        font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    }
+
+    p {
+        color: $gris;
+        max-width: 620px;
+        margin: 12px auto 0;
+    }
+}
+
+// botones
+.boton {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-family: $fuente-titulos;
+    font-weight: 800;
+    text-decoration: none;
+    background: $amarillo;
+    color: $oscuro;
+    border: 2px solid $amarillo;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(242, 184, 59, 0.45);
+    }
+
+    &--borde {
+        background: transparent;
+        color: $blanco;
+        border-color: $blanco;
+
+        &:hover {
+            background: $blanco;
+            color: $oscuro;
+            box-shadow: none;
+        }
+    }
+
+    &--azul {
+        background: $azul;
+        border-color: $azul;
+        color: $blanco;
+
+        &:hover {
+            background: $azul-oscuro;
+            box-shadow: 0 10px 22px rgba(52, 130, 219, 0.35);
+        }
+    }
+}
+
+// portada de las paginas internas (especialidades, productos, etc)
+.portada-pagina {
+    background: linear-gradient(120deg, $azul-oscuro, $azul);
+    color: $blanco;
+    overflow: hidden;
+
+    .contenedor {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+        padding-top: 60px;
+    }
+
+    &__texto {
+        max-width: 560px;
+        padding-bottom: 60px;
+
+        span {
+            color: $amarillo;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin: 8px 0 14px;
+        }
+
+        p {
+            opacity: 0.9;
+        }
+    }
+
+    &__img {
+        width: min(40%, 340px);
+        filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.25));
+    }
+
+    @media (max-width: $celu) {
+        .contenedor {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 45px;
+        }
+
+        &__texto {
+            padding-bottom: 0;
+        }
+
+        &__img {
+            width: 60%;
+        }
+    }
+}
+
+// etiqueta chiquita arriba de los titulos
+.etiqueta {
+    display: inline-block;
+    color: $azul;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin-top: 20px;
+
+    li {
+        background: $blanco;
+        border: 1px solid #d6e4f5;
+        color: $azul-oscuro;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
 }

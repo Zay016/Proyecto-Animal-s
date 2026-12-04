@@ -1,211 +1,374 @@
-@charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Pre:wght@400..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,900;0,1000;1,1000&family=Outfit:wght@500&family=Signika+Negative:wght@300..700&display=swap");
-body {
-  font-family: "Noto Sans", sans-serif;
-  background: linear-gradient(90deg, rgba(231, 246, 248, 0.418) 35%, rgb(202, 234, 253) 70%);
-}
-
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans:wght@400;500;600&display=swap");
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-header {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Noto Sans", "Segoe UI", Arial, sans-serif;
+  color: #2b2d33;
+  line-height: 1.65;
+  background: #fff;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+.contenedor {
+  width: min(100% - 40px, 1150px);
+  margin-inline: auto;
+}
+
+.seccion {
+  padding: 80px 0;
+}
+.seccion--gris {
+  background: #f4f6f9;
+}
+.seccion--azul {
+  background: linear-gradient(135deg, #e8f2fc, #f7fbff);
+}
+
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.titulo-seccion span {
+  display: inline-block;
+  color: #3482db;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.titulo-seccion h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+}
+.titulo-seccion p {
+  color: #5d6470;
+  max-width: 620px;
+  margin: 12px auto 0;
+}
+
+.boton {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 50px;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 800;
+  text-decoration: none;
+  background: #f2b83b;
+  color: #2b2d33;
+  border: 2px solid #f2b83b;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.boton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(242, 184, 59, 0.45);
+}
+.boton--borde {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.boton--borde:hover {
+  background: #fff;
+  color: #2b2d33;
+  box-shadow: none;
+}
+.boton--azul {
+  background: #3482db;
+  border-color: #3482db;
+  color: #fff;
+}
+.boton--azul:hover {
+  background: #1f5fa8;
+  box-shadow: 0 10px 22px rgba(52, 130, 219, 0.35);
+}
+
+.portada-pagina {
+  background: linear-gradient(120deg, #1f5fa8, #3482db);
+  color: #fff;
+  overflow: hidden;
+}
+.portada-pagina .contenedor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  padding-top: 60px;
+}
+.portada-pagina__texto {
+  max-width: 560px;
+  padding-bottom: 60px;
+}
+.portada-pagina__texto span {
+  color: #f2b83b;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.portada-pagina__texto h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 8px 0 14px;
+}
+.portada-pagina__texto p {
+  opacity: 0.9;
+}
+.portada-pagina__img {
+  width: min(40%, 340px);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.25));
+}
+@media (max-width: 755px) {
+  .portada-pagina .contenedor {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 45px;
+  }
+  .portada-pagina__texto {
+    padding-bottom: 0;
+  }
+  .portada-pagina__img {
+    width: 60%;
+  }
+}
+
+.etiqueta {
+  display: inline-block;
+  color: #3482db;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin-top: 20px;
+}
+.chips li {
+  background: #fff;
+  border: 1px solid #d6e4f5;
+  color: #1f5fa8;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.header {
   position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 15px rgba(31, 61, 102, 0.08);
+}
+.header__barra {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
-  background-color: #fff;
-  position: sticky;
-  /* Fija la barra de navegación en la parte superior */
-  top: 0;
-  /* Alinea la barra en la parte superior */
-  left: 0;
-  /* Alinea a la izquierda */
-  right: 0;
-  /* Alinea a la derecha */
-  z-index: 1000;
-  /* Asegura que la barra esté por encima de otros elementos */
+  height: 76px;
 }
-
-img {
-  width: 160px;
-  height: 100px;
-  /* Ajusta el tamaño del logo */
+.header__logo img {
+  height: 52px;
+  width: auto;
 }
-
-nav {
-  display: block;
-  /* Muestra el nav por defecto */
-}
-nav ul {
-  list-style: none;
-  /* Elimina los puntos de la lista */
-  padding: 0;
-  /* Elimina el padding */
-  margin: 0;
-  /* Elimina el margen */
+.header__nav ul {
   display: flex;
-  /* Muestra los elementos en línea */
+  align-items: center;
+  gap: 6px;
+  list-style: none;
 }
-nav li {
-  margin: 0 15px;
-  /* Espaciado entre los elementos del menú */
-}
-nav a {
+.header__nav a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 50px;
   text-decoration: none;
-  /* Elimina el subrayado */
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #2b2d33;
+  transition: background 0.2s, color 0.2s;
+}
+.header__nav a:hover, .header__nav a[aria-current=page] {
+  background: #e8f2fc;
   color: #3482db;
-  /* Color del texto */
+}
+.header__nav .nav-boton a {
+  background: #3482db;
+  color: #fff;
+  margin-left: 8px;
+}
+.header__nav .nav-boton a:hover, .header__nav .nav-boton a[aria-current=page] {
+  background: #1f5fa8;
+  color: #fff;
 }
 
-/* Estilos para el menú hamburguesa */
 .menu-toggle {
   display: none;
-  /* Oculta el checkbox por defecto */
 }
 
 .menu-icon {
   display: none;
-  /* Oculta el icono del menú hamburguesa por defecto */
   flex-direction: column;
-  /* Coloca las barras en columna */
+  gap: 5px;
   cursor: pointer;
-  /* Cambia el cursor al pasar sobre el botón */
+  padding: 8px;
 }
-
-.bar {
+.menu-icon .bar {
+  width: 26px;
   height: 3px;
-  /* Altura de las barras */
-  width: 25px;
-  /* Ancho de las barras */
-  background-color: #333;
-  /* Color de las barras */
-  margin: 3px 0;
-  /* Espaciado entre las barras */
+  border-radius: 3px;
+  background: #2b2d33;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 755px) {
-  nav {
-    display: none;
-    /* Oculta el nav en pantallas pequeñas */
-  }
   .menu-icon {
     display: flex;
-    /* Muestra el botón de menú hamburguesa */
   }
-  /* Muestra el menú cuando el checkbox está marcado */
-  #menu-toggle:checked + .menu-icon + nav {
-    display: block;
-    /* Muestra el nav cuando el checkbox está marcado */
-  }
-  .textohead {
-    flex-direction: column;
-    /* Cambia la dirección a columna */
+  .header__nav {
     position: absolute;
-    /* Posiciona el menú */
-    top: 60px;
-    /* Ajusta la posición */
+    top: 76px;
     left: 0;
-    /* Alinea a la izquierda */
-    background-color: #fff;
-    /* Fondo blanco */
-    width: 100%;
-    /* Ancho completo */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    /* Sombra opcional */
+    right: 0;
+    background: #fff;
+    box-shadow: 0 12px 20px rgba(31, 61, 102, 0.12);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
   }
-  .textohead li {
-    padding-left: 10%;
-    margin: 10px 0;
-    /* Espaciado vertical entre los elementos del menú */
+  .header__nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 20px 20px;
+  }
+  .header__nav a {
+    text-align: center;
+  }
+  .header__nav .nav-boton a {
+    margin: 8px 0 0;
+  }
+  .menu-toggle:checked ~ .header__nav {
+    max-height: 420px;
+  }
+  .menu-toggle:checked + .menu-icon .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu-toggle:checked + .menu-icon .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle:checked + .menu-icon .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
   }
 }
-header a:hover {
-  color: rgba(62, 62, 63, 0.9921568627);
-}
-
 .footer {
-  position: relative;
-  background-color: rgba(62, 62, 63, 0.9921568627);
-  min-height: 10px 15px;
-  padding: 5px 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  background: #2b2d33;
+  color: rgba(255, 255, 255, 0.75);
+  padding-top: 60px;
+  font-size: 0.95rem;
 }
-
-.footer .sera {
-  display: flex;
-  position: static;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: 35px;
+.footer__grilla {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
 }
-
-.footer .social-icon {
-  position: static;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.footer h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
 }
-
-.footer .icon-elem {
+.footer__logo {
+  height: 56px;
+  width: auto;
+  margin-bottom: 16px;
+  filter: brightness(0) invert(1);
+}
+.footer__marca p {
+  max-width: 340px;
+}
+.footer__redes {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin-top: 20px;
+}
+.footer__redes a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.25s, transform 0.25s;
+}
+.footer__redes a:hover {
+  background: #3482db;
+  transform: translateY(-4px);
+}
+.footer__redes img {
+  width: 20px;
+  height: 20px;
+}
+.footer__links, .footer__datos {
   list-style: none;
 }
-
-.footer .icon {
-  display: flex;
-  color: #fff;
-  display: inline-block;
-  margin: 0 10px;
-  transition: 0.5s;
-  height: 28px;
-  width: 28px;
-}
-
-.footer .icon:hover {
-  transform: translateY(-10px);
-}
-
-.footer .menu {
-  display: flex;
-  justify-content: center;
-  position: relative;
-  align-items: center;
-  margin: 10px 0;
-  flex-wrap: wrap;
-}
-
-.footer .menu-elem {
-  list-style: none;
-}
-
-.footer .menu-icon {
-  color: #fff;
-  font-size: 13px;
-  display: inline-block;
-  text-decoration: none;
-  margin: 5px 10px;
-  opacity: 0.5;
-  transition: 0.3s;
-}
-
-.footer .menu-icon:hover {
-  opacity: 1;
-}
-
-.footer .text {
-  color: #fff;
-  text-align: center;
-  margin-top: 15px;
+.footer__links li, .footer__datos li {
   margin-bottom: 10px;
-  font-size: 13px;
+}
+.footer__links a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__links a:hover {
+  color: #f2b83b;
+}
+.footer__copy {
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 755px) {
+  .footer__grilla {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer__logo, .footer__marca p {
+    margin-inline: auto;
+  }
+  .footer__redes {
+    justify-content: center;
+  }
 }
 
 .mascota {
@@ -232,28 +395,19 @@ header a:hover {
   background-color: #fff;
   display: flex;
   flex-direction: column;
-  /* Coloca los elementos en columna en pantallas pequeñas */
   align-items: center;
-  /* Centra los elementos horizontalmente */
   padding: 20px 60px;
   text-align: center;
-  /* Centra el texto */
 }
 .clinica-vet .imagen-container {
   width: 60%;
-  /* Imagen ocupa todo el ancho disponible */
   max-width: 600px;
-  /* Ancho máximo para la imagen */
   margin-bottom: 20px;
-  /* Espacio debajo de la imagen */
 }
 .clinica-vet img {
   width: 100%;
-  /* Imagen ocupa todo el ancho del contenedor */
   height: auto;
-  /* Mantiene la proporción de la imagen */
   border-radius: 8px;
-  /* Bordes redondeados para la imagen */
 }
 .clinica-vet .somos {
   display: flex;
@@ -262,7 +416,6 @@ header a:hover {
   align-items: first baseline;
   gap: 60px;
   max-width: 600px;
-  /* Ancho máximo para el texto */
 }
 .clinica-vet .somos h2 {
   color: #3482db;
@@ -275,35 +428,26 @@ header a:hover {
   text-align: justify;
   margin-left: 10px;
   font-size: 1.2em;
-  /* Tamaño de fuente para el subtítulo */
 }
 .clinica-vet .somos p {
   color: rgba(62, 62, 63, 0.9921568627);
   margin-left: 10px;
   text-align: justify;
   font-size: 0.9em;
-  /* Tamaño de fuente para el párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (min-width: 768px) {
   .clinica-vet {
     flex-direction: row;
-    /* Cambia a fila en pantallas más grandes */
     justify-content: space-between;
-    /* Espacio entre los elementos */
   }
   .imagen-container {
     width: 50%;
-    /* Imagen ocupa la mitad del ancho en pantallas grandes */
     margin-bottom: 0;
-    /* Elimina el margen inferior en pantallas grandes */
   }
   .somos {
     width: 50%;
-    /* Texto ocupa la otra mitad del ancho en pantallas grandes */
   }
 }
 .bienestar {
@@ -321,55 +465,41 @@ header a:hover {
   justify-content: center;
   margin-top: 50px;
   gap: 60px;
-  /* Espacio entre las tarjetas */
 }
 .bienestar .tarjetas .tarjeta {
   background-color: #f9f9f9;
-  /* Color de fondo de las tarjetas */
   border-radius: 8px;
-  /* Bordes redondeados */
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  /* Sombra para dar profundidad */
   overflow: hidden;
-  /* Para que la imagen no sobresalga */
   width: 300px;
-  /* Ancho fijo para las tarjetas */
   transition: transform 0.3s;
   text-align: left;
   margin-bottom: 100px;
-  /* Efecto de transición */
 }
 .bienestar .tarjetas .tarjeta h3 {
   color: #3482db;
   padding-left: 10px;
   margin: 10px 0;
-  /* Margen superior e inferior */
 }
 .bienestar .tarjetas .tarjeta p {
   font-size: 0.9em;
   color: rgba(62, 62, 63, 0.9921568627);
   padding-left: 10px;
   padding: 0 10px 10px;
-  /* Espaciado interno */
 }
 
 .tarjeta img {
   width: 100%;
-  /* Imagen ocupa todo el ancho de la tarjeta */
   height: auto;
-  /* Mantiene la proporción de la imagen */
 }
 
 .tarjeta:hover {
   transform: scale(1.05);
-  /* Efecto de aumento al pasar el ratón */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .tarjeta {
     width: 100%;
-    /* Tarjetas ocupan todo el ancho en pantallas pequeñas */
   }
 }
 .juntos {
@@ -387,53 +517,40 @@ header a:hover {
 .clinica {
   height: 190px;
   padding: 15px;
-  /* Espaciado alrededor de la sección */
   background-color: #f0f0f0;
-  /* Color de fondo opcional */
   text-align: justify;
-  /* Centra el texto */
   background-image: url(../img/pyg.png);
   background-repeat: no-repeat;
   background-position-x: 80%;
 }
 .clinica .cajac {
   max-width: 80%;
-  /* Ancho máximo del contenedor */
   margin: 0 auto;
-  /* Centra el contenedor horizontalmente */
 }
 .clinica .cajac h1 {
   color: #3482db;
   width: 350px;
   font-size: 2em;
-  /* Tamaño de fuente para el título */
   margin-bottom: 10px;
-  /* Espaciado debajo del título */
 }
 .clinica .cajac p {
   color: rgba(62, 62, 63, 0.9921568627);
   width: 370px;
   font-size: 0.9em;
-  /* Tamaño de fuente para el párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .clinica {
     background-image: none;
-    /* Reduce el espaciado en pantallas pequeñas */
   }
   h1 {
     text-align: left;
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   p {
     text-align: left;
     font-size: 0.9em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
 }
 .contigo {
@@ -466,23 +583,15 @@ header a:hover {
 
 .vidio {
   display: flex;
-  /* Utiliza flexbox para el diseño */
   flex-direction: column;
-  /* Coloca los elementos en columna */
   align-items: center;
-  /* Centra los elementos horizontalmente */
   padding: 20px;
-  /* Espaciado alrededor de la sección */
   background-color: #f0f0f0;
-  /* Color de fondo opcional */
 }
 .vidio video {
   width: 100%;
-  /* El video ocupa todo el ancho del contenedor */
   max-width: 450px;
-  /* Ancho máximo del video */
   height: auto;
-  /* Mantiene la proporción del video */
 }
 
 .vidio-titulos {
@@ -491,94 +600,68 @@ header a:hover {
   align-items: center;
   justify-content: center;
   margin-top: 20px;
-  /* Espaciado encima del título */
 }
 .vidio-titulos h2 {
   color: #3482db;
   font-size: 2em;
-  /* Tamaño de fuente para el subtítulo */
   margin-bottom: 10px;
-  /* Espaciado debajo del subtítulo */
 }
 .vidio-titulos h3 {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 1.2em;
-  /* Tamaño de fuente para el título */
   margin: 10px 0;
-  /* Espaciado arriba y abajo del título */
 }
 .vidio-titulos p {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 0.9em;
-  /* Tamaño de fuente para el párrafo */
   text-align: center;
   line-height: 1.5;
-  /* Espaciado entre líneas */
   max-width: 600px;
-  /* Ancho máximo del párrafo */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   h2 {
     text-align: center;
     font-size: 2em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   h3 {
     text-align: center;
     font-size: 1.2em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   p {
     text-align: center;
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   .vidio {
     padding: 10px;
-    /* Reduce el espaciado en pantallas pequeñas */
   }
 }
 .slider-box {
   padding: 20px;
-  /* Espaciado alrededor de la sección */
   background-color: #f9f9f9;
-  /* Color de fondo opcional */
   overflow: hidden;
-  /* Oculta cualquier contenido que se desborde */
 }
 .slider-box .carrusel::-webkit-scrollbar {
   display: none;
-  /* Oculta la barra de desplazamiento en navegadores basados en Webkit */
 }
 .slider-box .carrusel {
   display: flex;
-  /* Utiliza flexbox para alinear los elementos en fila */
   justify-content: space-around;
   gap: 10px;
-  /* Espaciado entre las imágenes */
   overflow-x: auto;
-  /* Permite desplazamiento horizontal en pantallas pequeñas */
   scroll-behavior: smooth;
-  /* Desplazamiento suave al hacer scroll */
 }
 .slider-box .carrusel .elemento {
   flex: 0 0 auto;
-  /* Evita que los elementos se reduzcan o crezcan automáticamente */
   width: 300px;
-  /* Ancho fijo para cada imagen */
 }
 .slider-box .carrusel .elemento img {
   width: 100%;
-  /* La imagen ocupa todo el ancho del contenedor */
   height: auto;
-  /* Mantiene la proporción de la imagen */
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .elemento {
     width: 250px;
@@ -591,86 +674,62 @@ header a:hover {
 }
 .internacion {
   padding: 20px;
-  /* Espaciado alrededor de la sección */
   margin-top: 100px;
   background-color: #f0f0f0;
 }
 .internacion .internacion-cajas {
   max-width: 800px;
-  /* Ancho máximo del contenedor */
   margin: 0 auto;
-  /* Centra el contenedor horizontalmente */
   padding: 20px;
-  /* Espaciado interno */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
 }
 .internacion .internacion-cajas h2 {
   color: #3482db;
   font-size: 2em;
-  /* Tamaño de fuente para el título */
   margin-bottom: 10px;
-  /* Espaciado debajo del título */
 }
 .internacion .internacion-cajas h3 {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 20px;
-  /* Tamaño de fuente para el subtítulo */
   margin: 10px 0;
-  /* Espaciado arriba y abajo del subtítulo */
 }
 .internacion .internacion-cajas p {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 0.9em;
-  /* Tamaño de fuente para el párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
   margin-bottom: 20px;
-  /* Espaciado debajo del párrafo */
 }
 .internacion .img-inter {
   margin-left: 20%;
   width: 60%;
-  /* La imagen ocupa todo el ancho del contenedor */
   height: auto;
-  /* Mantiene la proporción de la imagen */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   h2 {
     font-size: 1.5em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   h3 {
     font-size: 1.2em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   p {
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   .internacion-cajas {
     padding: 15px;
-    /* Reduce el espaciado en pantallas pequeñas */
   }
 }
 @media (max-width: 480px) {
   h2 {
     font-size: 1.3em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   h3 {
     font-size: 1.1em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   p {
     font-size: 0.9em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
 }
 .cirugia {
@@ -701,34 +760,24 @@ header a:hover {
 
 .trauma {
   padding: 20px;
-  /* Espaciado alrededor de la sección */
   background-color: #f9f9f9;
-  /* Color de fondo opcional */
   max-width: 800px;
-  /* Ancho máximo del contenedor */
   margin: 0 auto;
-  /* Centra el contenedor horizontalmente */
   margin-top: 100px;
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
   margin-bottom: 100px;
 }
 .trauma .trauma-uno {
   font-size: 0.9em;
   color: rgba(62, 62, 63, 0.9921568627);
   margin-bottom: 20px;
-  /* Espaciado debajo del primer div */
 }
 .trauma .trauma-img {
   margin-left: 15%;
   width: 70%;
-  /* La imagen ocupa todo el ancho del contenedor */
   height: auto;
-  /* Mantiene la proporción de la imagen */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
 }
 .trauma .trauma-dos {
   padding-top: 15px;
@@ -740,64 +789,48 @@ header a:hover {
 }
 .trauma .trauma-dos ul {
   list-style-type: none;
-  /* Elimina los puntos de la lista */
   padding: 0;
-  /* Elimina el padding por defecto */
 }
 .trauma .trauma-dos ul li {
   list-style: disc;
   color: rgba(62, 62, 63, 0.9921568627);
   margin: 5px 0;
-  /* Espaciado entre los elementos de la lista */
   font-size: 0.9em;
-  /* Tamaño de fuente para los elementos de la lista */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .trauma-uno h3 {
     font-size: 1.5em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   .trauma-uno p {
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   .trauma-dos li {
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
 }
 @media (max-width: 480px) {
   .trauma-uno h3 {
     font-size: 1.3em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   .trauma-uno p {
     font-size: 0.9em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   .trauma-dos li {
     font-size: 0.9em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
 }
 .calidad {
   height: 340px;
   padding: 20px;
-  /* Espaciado alrededor de la sección */
   background-color: #f9f9f9;
-  /* Color de fondo opcional */
   background-image: url(../img/bulldogmedi.png);
   background-repeat: no-repeat;
   background-position-y: 100%;
   background-position-x: 90%;
   margin: 0 auto;
-  /* Centra el contenedor horizontalmente */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
 }
 
 .calidadh {
@@ -806,10 +839,8 @@ header a:hover {
   width: 60%;
   color: #3482db;
   font-size: 2em;
-  /* Tamaño de fuente para el título */
   margin-top: 10px;
   margin-bottom: 10px;
-  /* Espaciado debajo del título */
 }
 
 .calidadp {
@@ -818,12 +849,9 @@ header a:hover {
   color: rgba(62, 62, 63, 0.9921568627);
   width: 43%;
   font-size: 0.9em;
-  /* Tamaño de fuente para el párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 800px) {
   .calidad {
     padding: 20px;
@@ -831,14 +859,12 @@ header a:hover {
   }
   .calidadh {
     font-size: 2em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   .calidadp {
     width: 100%;
     display: flex;
     flex-direction: row;
     font-size: 0.9em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
 }
 @media (max-width: 480px) {
@@ -848,12 +874,10 @@ header a:hover {
   .calidadh {
     width: 90%;
     font-size: 1em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   .calidadp {
     width: 90%;
     font-size: 0.5em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
 }
 .produc {
@@ -866,241 +890,170 @@ header a:hover {
   display: flex;
   margin-top: 100px;
   flex-wrap: wrap;
-  /* Permite que los elementos se ajusten en varias filas */
   justify-content: center;
-  /* Centra los elementos horizontalmente */
   gap: 20px;
-  /* Espaciado entre los elementos */
   padding: 20px;
-  /* Espaciado interno de la sección */
 }
 .farma-pet .antiparasitaria {
   text-align: center;
-  /* Centra el contenido del texto */
   flex: 1 1 100%;
-  /* Ocupa toda la fila en pantallas pequeñas */
   margin-bottom: 20px;
-  /* Espaciado inferior */
 }
 
 .antiparasitaria img {
   max-width: 100px;
-  /* Tamaño máximo de la imagen */
   height: auto;
-  /* Mantiene la proporción de la imagen */
 }
 
 .antiparasitaria p {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 2em;
-  /* Tamaño de fuente del texto */
   margin-top: 10px;
-  /* Espaciado superior */
 }
 
 .parasito {
   flex: 1 1 calc(33.333% - 20px);
-  /* Ocupa un tercio del ancho con espacio entre elementos */
   background-color: #ffffff;
-  /* Fondo blanco para cada tarjeta */
   border-radius: 8px;
-  /* Bordes redondeados */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
   padding: 15px;
-  /* Espaciado interno */
   text-align: center;
-  /* Centra el contenido */
 }
 .parasito .parasito-h2 {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 2em;
-  /* Tamaño de fuente del título */
   margin-bottom: 10px;
-  /* Espaciado inferior */
 }
 .parasito .parasito-p {
   color: rgba(62, 62, 63, 0.9921568627);
   font-size: 0.9em;
-  /* Tamaño de fuente del párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
   margin-bottom: 10px;
-  /* Espaciado inferior */
 }
 .parasito .parasito img {
   max-width: 60%;
-  /* Imagen ocupa el ancho del contenedor */
   height: auto;
-  /* Mantiene la proporción de la imagen */
   margin-top: 10px;
-  /* Espaciado superior */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .parasito {
     flex: 1 1 calc(50% - 20px);
-    /* Ocupa la mitad del ancho en pantallas medianas */
   }
   .antiparasitaria p {
     font-size: 1.2em;
-    /* Reduce el tamaño de la fuente en pantallas medianas */
   }
 }
 @media (max-width: 480px) {
   .parasito {
     flex: 1 1 100%;
-    /* Ocupa todo el ancho en pantallas pequeñas */
   }
   .antiparasitaria img {
     max-width: 80px;
-    /* Reduce el tamaño de la imagen en pantallas pequeñas */
   }
   .antiparasitaria p {
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   .parasito-h2 {
     font-size: 1.2em;
-    /* Reduce el tamaño del título en pantallas pequeñas */
   }
   .parasito-p {
     font-size: 0.9em;
-    /* Reduce el tamaño del párrafo en pantallas pequeñas */
   }
 }
 .sabemos-por {
   padding: 20px;
-  /* Espaciado alrededor de la sección */
   background-color: #f9f9f9;
-  /* Color de fondo opcional */
   background-image: url(../img/labradormarron.png);
   background-repeat: no-repeat;
   background-position-x: 100%;
   background-position-y: 100%;
   margin: 0 auto;
-  /* Centra el contenedor horizontalmente */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
 }
 .sabemos-por h1 {
   width: 55%;
   color: #3482db;
   font-size: 2em;
-  /* Tamaño de fuente para el título */
   margin-left: 25px;
   margin-top: 10px;
   margin-bottom: 30px;
-  /* Espaciado debajo del título */
 }
 .sabemos-por p {
   margin-left: 25px;
   color: rgba(62, 62, 63, 0.9921568627);
   width: 52%;
   font-size: 0.9em;
-  /* Tamaño de fuente para el párrafo */
   line-height: 1.8;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .sabemos-por {
     background-image: none;
   }
-  h {
+  h1 {
     font-size: 1.5em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
   p {
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas pequeñas */
   }
 }
 @media (max-width: 480px) {
   .h {
     font-size: 1.3em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
   p {
     font-size: 0.9em;
-    /* Reduce aún más el tamaño de la fuente en pantallas muy pequeñas */
   }
 }
 .caja {
   display: flex;
-  /* Utiliza flexbox para el diseño */
   flex-wrap: wrap;
-  /* Permite que los elementos se ajusten en varias filas */
   justify-content: center;
-  /* Centra los elementos horizontalmente */
   gap: 20px;
-  /* Espaciado entre los elementos */
   padding: 20px;
-  /* Espaciado interno de la sección */
   margin-top: 100px;
 }
 .caja .caja-div {
   background-color: rgba(62, 62, 63, 0.9921568627);
-  /* Fondo blanco para cada tarjeta */
   border-radius: 8px;
-  /* Bordes redondeados */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
   padding: 15px;
-  /* Espaciado interno */
   text-align: center;
-  /* Centra el contenido */
   flex: 1 1 calc(10% - 10px);
-  /* Ocupa un 30% del ancho menos el espacio entre elementos */
 }
 .caja .caja-div img {
   min-width: 100%;
-  /* La imagen ocupa el ancho del contenedor */
   height: auto;
-  /* Mantiene la proporción de la imagen */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
 }
 .caja .caja-div h3 {
   color: #fff;
   font-size: 1.2em;
-  /* Tamaño de fuente del título */
   margin: 10px 0;
-  /* Espaciado superior e inferior */
 }
 .caja .caja-div p {
   color: #fff;
   font-size: 0.9em;
-  /* Tamaño de fuente del párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   .caja-div {
     flex: 1 1 calc(45% - 20px);
-    /* Ocupa el 45% del ancho en pantallas medianas */
   }
 }
 @media (max-width: 480px) {
   .caja-div {
     flex: 1 1 100%;
-    /* Ocupa todo el ancho en pantallas pequeñas */
   }
   h2 {
     font-size: 1.2em;
-    /* Reduce el tamaño del título en pantallas pequeñas */
   }
   p {
     font-size: 0.9em;
-    /* Reduce el tamaño del párrafo en pantallas pequeñas */
   }
 }
 .sabemos {
@@ -1109,65 +1062,48 @@ header a:hover {
   flex-direction: column;
   text-align: center;
   padding: 20px;
-  /* Espaciado interno de la sección */
   background-color: #f9f9f9;
-  /* Color de fondo opcional */
   margin-top: 100px;
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
 }
 .sabemos h2 {
   color: #3482db;
   font-size: 2em;
-  /* Tamaño de fuente del encabezado */
   margin-bottom: 15px;
-  /* Espaciado inferior */
   text-align: center;
-  /* Centra el texto */
 }
 .sabemos p {
   color: rgba(62, 62, 63, 0.9921568627);
   width: 80%;
   font-size: 0.9em;
-  /* Tamaño de fuente del párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   h3 {
     font-size: 1.5em;
-    /* Reduce el tamaño de la fuente en pantallas medianas */
   }
   p {
     font-size: 1em;
-    /* Reduce el tamaño de la fuente en pantallas medianas */
   }
 }
 @media (max-width: 480px) {
   h3 {
     font-size: 1.3em;
-    /* Reduce aún más el tamaño de la fuente en pantallas pequeñas */
   }
   p {
     font-size: 0.9em;
-    /* Reduce aún más el tamaño de la fuente en pantallas pequeñas */
   }
 }
 .contactos {
   height: 250px;
   background-color: #f0c44c;
-  /* Color de fondo opcional */
   background-image: url(../img/bulldog.png);
   background-position-x: 70%;
   background-position-y: 65%;
   padding: 20px;
-  /* Espaciado interno */
   text-align: center;
-  /* Centra el texto */
   background-repeat: no-repeat;
   display: flex;
   justify-content: center;
@@ -1179,70 +1115,51 @@ header a:hover {
   justify-content: center;
   align-items: center;
   font-size: 2em;
-  /* Tamaño de fuente del encabezado */
   margin: 0;
-  /* Elimina el margen por defecto */
 }
 
 .contacot-seccion {
   padding: 20px;
-  /* Espaciado interno */
   margin: 0 auto;
-  /* Centra el contenedor horizontalmente */
 }
 .contacot-seccion .contacto-uno {
   color: rgba(62, 62, 63, 0.9921568627);
   margin-top: 100px;
   border-radius: 8px;
-  /* Bordes redondeados */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
   padding: 20px;
-  /* Espaciado interno */
   text-align: center;
-  /* Centra el contenido */
 }
 .contacot-seccion h3 {
   font-size: 1.2em;
-  /* Tamaño de fuente del subtítulo */
   margin-bottom: 10px;
-  /* Espaciado inferior */
 }
 .contacot-seccion p {
   font-size: 0.9em;
-  /* Tamaño de fuente del párrafo */
   line-height: 1.5;
-  /* Espaciado entre líneas */
 }
 
-/* Media Queries para Responsividad */
 @media (max-width: 768px) {
   h1 {
     font-size: 2em;
     padding-right: 150px;
-    /* Reduce el tamaño de la fuente en pantallas medianas */
   }
   .contacto-uno h3 {
     font-size: 1.5em;
-    /* Reduce el tamaño del subtítulo en pantallas medianas */
   }
   .contacto-uno p {
     font-size: 1em;
-    /* Reduce el tamaño del párrafo en pantallas medianas */
   }
 }
 @media (max-width: 480px) {
   .texcontacto {
     font-size: 1.5em;
-    /* Reduce aún más el tamaño de la fuente en pantallas pequeñas */
   }
   .contacto-uno h3 {
     font-size: 1.3em;
-    /* Reduce aún más el tamaño del subtítulo en pantallas pequeñas */
   }
   .contacto-uno p {
     font-size: 0.9em;
-    /* Reduce aún más el tamaño del párrafo en pantallas pequeñas */
   }
 }
 .fomulario {
@@ -1286,32 +1203,20 @@ header a:hover {
 
 .map-container {
   position: relative;
-  /* Posicionamiento relativo para el contenedor */
   width: 100%;
-  /* Ancho completo del contenedor */
   padding-top: 20%;
-  /* Proporción de aspecto 16:9 (altura = 9/16 * ancho) */
   overflow: hidden;
-  /* Oculta el desbordamiento */
   border-radius: 8px;
-  /* Bordes redondeados opcionales */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  /* Sombra opcional */
 }
 
 .map-container iframe {
   position: absolute;
-  /* Posicionamiento absoluto para el iframe */
   top: 0;
-  /* Alinea al borde superior */
   left: 0;
-  /* Alinea al borde izquierdo */
   width: 100%;
-  /* Ancho completo del iframe */
   height: 100%;
-  /* Altura completa del iframe */
   border: 0;
-  /* Sin borde */
 }
 
 /*# sourceMappingURL=styles.css.map */

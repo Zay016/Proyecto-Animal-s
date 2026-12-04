@@ -1,0 +1,130 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 15px rgba(31, 61, 102, 0.08);
+
+    &__barra {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+    }
+
+    // antes habia una regla para todas las img y deformaba las fotos,
+    // ahora solo el logo tiene medida
+    &__logo img {
+        height: 52px;
+        width: auto;
+    }
+
+    &__nav ul {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+    }
+
+    &__nav a {
+        display: block;
+        padding: 8px 16px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-family: $fuente-titulos;
+        font-weight: 700;
+        color: $oscuro;
+        transition: background 0.2s, color 0.2s;
+
+        &:hover,
+        &[aria-current="page"] {
+            background: $azul-claro;
+            color: $azul;
+        }
+    }
+
+    &__nav .nav-boton a {
+        background: $azul;
+        color: $blanco;
+        margin-left: 8px;
+
+        &:hover,
+        &[aria-current="page"] {
+            background: $azul-oscuro;
+            color: $blanco;
+        }
+    }
+}
+
+// menu hamburguesa (sin js, con el checkbox)
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+
+    .bar {
+        width: 26px;
+        height: 3px;
+        border-radius: 3px;
+        background: $oscuro;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+}
+
+@media (max-width: $celu) {
+    .menu-icon {
+        display: flex;
+    }
+
+    .header__nav {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: $blanco;
+        box-shadow: 0 12px 20px rgba(31, 61, 102, 0.12);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+
+        ul {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 10px 20px 20px;
+        }
+
+        a {
+            text-align: center;
+        }
+
+        .nav-boton a {
+            margin: 8px 0 0;
+        }
+    }
+
+    .menu-toggle:checked ~ .header__nav {
+        max-height: 420px;
+    }
+
+    // la hamburguesa se convierte en una X
+    .menu-toggle:checked + .menu-icon {
+        .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+    }
+}
