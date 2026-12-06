@@ -1,159 +1,246 @@
-.mascota {
-    background-image: url(../img/fondesec.jpg);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 100vh;
+.hero {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(20, 40, 70, 0.85) 0%, rgba(20, 40, 70, 0.55) 45%, rgba(20, 40, 70, 0.05) 100%),
+        url(../img/fondesec.jpg) center / cover no-repeat;
+    color: $blanco;
+
+    &__contenido {
+        max-width: $ancho-max;
+    }
+
+    &__etiqueta {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+    }
+
+    h1 {
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        font-weight: 900;
+        max-width: 620px;
+        margin: 20px 0;
+    }
+
+    p {
+        max-width: 480px;
+        font-size: 1.1rem;
+        opacity: 0.92;
+    }
+
+    &__botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 35px;
+    }
 }
 
-.familia {
-    text-align: center;
-    font-size: $tamaño-titulo;
-    color: rgba(62, 62, 63, 0.9921568627);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 90px;
-    margin-top: 40px;
-    margin-bottom: 40px;
+.datos {
+    position: relative;
+    margin-top: -55px;
+
+    &__grilla {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: $blanco;
+        border-radius: $radio;
+        box-shadow: $sombra;
+        overflow: hidden;
+    }
 }
 
-.clinica-vet {
-    background-color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px 60px;
-
+.dato {
+    padding: 28px 20px;
     text-align: center;
 
-    .imagen-container {
-        width: 60%;
-        max-width: 600px;
-        margin-bottom: 20px;
+    & + & {
+        border-left: 1px solid #edf1f6;
+    }
+
+    strong {
+        display: block;
+        font-family: $fuente-titulos;
+        font-size: 2rem;
+        font-weight: 900;
+        color: $azul;
+    }
+
+    span {
+        color: $gris;
+        font-size: 0.9rem;
+    }
+}
+
+.somos {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+
+    &__img img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: $radio;
+        box-shadow: $sombra;
+    }
+
+    h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        margin-bottom: 18px;
+    }
+
+    p {
+        color: $gris;
+    }
+
+    &__lista {
+        list-style: none;
+        margin: 22px 0 30px;
+
+        li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 10px;
+            font-weight: 500;
+
+            &::before {
+                content: "✓";
+                position: absolute;
+                left: 0;
+                top: 1px;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: $azul-claro;
+                color: $azul;
+                font-size: 0.75rem;
+                display: grid;
+                place-items: center;
+            }
+        }
+    }
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.tarjeta {
+    background: $blanco;
+    border-radius: $radio;
+    overflow: hidden;
+    box-shadow: $sombra;
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: $sombra-hover;
     }
 
     img {
         width: 100%;
-        height: auto;
-        border-radius: 8px;
+        height: 220px;
+        object-fit: cover;
     }
 
-    .somos {
-        display: flex;
-        flex-direction: column;
-        justify-content: first baseline;
-        align-items: first baseline;
-        gap: 60px;
-        max-width: 600px;
-
-        h2 {
-            color: #3482db;
-            text-align: justify;
-            margin-left: 10px;
-            font-size: $tamaño-titulo;
-        }
-
-        h3 {
-            color: #3e3e3ffd;
-            text-align: justify;
-            margin-left: 10px;
-            font-size: 1.2em;
-        }
-
-        p {
-            color: #3e3e3ffd;
-            margin-left: 10px;
-            text-align: justify;
-            font-size: $tamaño-parrafo;
-            line-height: 1.5;
-        }
-    }
-}
-// Media Queries para Responsividad 
-@media (min-width: 768px) {
-
-    .clinica-vet {
-        flex-direction: row;
-        justify-content: space-between;
+    &__cuerpo {
+        padding: 22px 24px 28px;
     }
 
-    .imagen-container {
-        width: 50%;
-        margin-bottom: 0;
+    h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: $azul-oscuro;
     }
 
-    .somos {
-        width: 50%;
-    }
-}
-
-.bienestar {
-    margin-top: 50px;
-    text-align: center;
-    color: #3e3e3ffd;
-    font-size: $tamaño-intermedio;
-
-    h2 {
-        margin-bottom: 100px;
-    }
-
-    .tarjetas {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin-top: 50px;
-        gap: 60px;
-
-        .tarjeta {
-            background-color: #f9f9f9;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            width: 300px;
-            transition: transform 0.3s;
-            text-align: left;
-            margin-bottom: 100px;
-
-            h3 {
-                color: #3482db;
-                padding-left: 10px;
-                margin: 10px 0;
-            }
-
-            p {
-                font-size: $tamaño-parrafo;
-                color: #3e3e3ffd;
-                padding-left: 10px;
-                padding: 0 10px 10px;
-            }
-        }
-    }
-}
-
-.tarjeta img {
-    width: 100%;
-    height: auto;
-}
-
-.tarjeta:hover {
-    transform: scale(1.05);
-}
-// Media Queries para Responsividad 
-@media (max-width: 768px) {
-    .tarjeta {
-        width: 100%;
+    p {
+        color: $gris;
+        font-size: 0.95rem;
     }
 }
 
 .juntos {
-    display: flex;
-    background-color: #fff;
-    color: rgba(62, 62, 63, 0.9921568627);
-    font-size: 15px;
-    padding-top: 50px;
-    padding-left: 100px;
-    padding-right: 100px;
-    padding-bottom: 50px;
-    text-align: center;
+    padding: 80px 0;
+    background: $oscuro;
+    color: $blanco;
+
+    &__caja {
+        text-align: center;
+        max-width: 820px;
+    }
+
+    blockquote {
+        font-family: $fuente-titulos;
+        font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+        font-weight: 600;
+        line-height: 1.6;
+        margin-bottom: 35px;
+
+        &::before {
+            content: "“";
+            display: block;
+            font-size: 4rem;
+            line-height: 1;
+            color: $amarillo;
+        }
+    }
+}
+
+@media (max-width: $tablet) {
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .datos__grilla {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dato:nth-child(3) {
+        border-left: none;
+    }
+
+    .dato:nth-child(n + 3) {
+        border-top: 1px solid #edf1f6;
+    }
+}
+
+@media (max-width: $celu) {
+    .hero {
+        min-height: 80vh;
+        text-align: center;
+        background:
+            linear-gradient(rgba(20, 40, 70, 0.7), rgba(20, 40, 70, 0.7)),
+            url(../img/fondesec.jpg) center / cover no-repeat;
+
+        h1,
+        p {
+            margin-inline: auto;
+        }
+
+        &__botones {
+            justify-content: center;
+        }
+    }
+
+    .somos {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        &__img img {
+            aspect-ratio: 4 / 3;
+        }
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
 }
