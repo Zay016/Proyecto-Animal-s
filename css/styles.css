@@ -582,310 +582,151 @@ a {
     grid-template-columns: 1fr;
   }
 }
-.clinica {
-  height: 190px;
-  padding: 15px;
-  background-color: #f0f0f0;
-  text-align: justify;
-  background-image: url(../img/pyg.png);
-  background-repeat: no-repeat;
-  background-position-x: 80%;
+.accesos {
+  position: relative;
+  margin-top: -1px;
+  background: linear-gradient(180deg, #3482db 0 50%, #fff 50% 100%);
+  padding-bottom: 10px;
 }
-.clinica .cajac {
-  max-width: 80%;
-  margin: 0 auto;
-}
-.clinica .cajac h1 {
-  color: #3482db;
-  width: 350px;
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-.clinica .cajac p {
-  color: rgba(62, 62, 63, 0.9921568627);
-  width: 370px;
-  font-size: 0.9em;
-  line-height: 1.5;
+.accesos__grilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-@media (max-width: 768px) {
-  .clinica {
-    background-image: none;
-  }
-  h1 {
-    text-align: left;
-    font-size: 1em;
-  }
-  p {
-    text-align: left;
-    font-size: 0.9em;
-  }
-}
-.contigo {
+.acceso {
   display: flex;
-  justify-content: space-around;
-  background-color: rgba(62, 62, 63, 0.9921568627);
-  border-end-start-radius: 70px;
-  border-end-end-radius: 70px;
-  margin-bottom: 100px;
-  height: 180px;
-}
-.contigo .especialista {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  gap: 16px;
+  padding: 22px 26px;
+  background: #2b2d33;
   color: #fff;
-}
-.contigo img {
-  width: 85px;
-  transition: 0.5s;
-}
-.contigo img:hover {
-  transform: translateY(-10px);
-}
-.contigo a {
+  border-radius: 18px;
   text-decoration: none;
-  color: #fff;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 30px rgba(31, 61, 102, 0.12);
+  transition: transform 0.25s, background 0.25s;
+}
+.acceso img {
+  width: 48px;
+  height: 48px;
+}
+.acceso:hover {
+  transform: translateY(-5px);
+  background: #1f5fa8;
 }
 
-.vidio {
-  display: flex;
-  flex-direction: column;
+.bloque {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
   align-items: center;
-  padding: 20px;
-  background-color: #f0f0f0;
 }
-.vidio video {
+.bloque__media {
   width: 100%;
-  max-width: 450px;
-  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(31, 61, 102, 0.12);
+  background: #2b2d33;
+}
+.bloque--invertido .bloque__media {
+  order: 2;
+  aspect-ratio: 4/3.4;
+}
+.bloque h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-bottom: 16px;
+}
+.bloque p {
+  color: #5d6470;
+}
+.bloque .boton {
+  margin-top: 28px;
 }
 
-.vidio-titulos {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 20px;
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
-.vidio-titulos h2 {
-  color: #3482db;
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-.vidio-titulos h3 {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 1.2em;
-  margin: 10px 0;
-}
-.vidio-titulos p {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 0.9em;
-  text-align: center;
-  line-height: 1.5;
-  max-width: 600px;
-}
-
-@media (max-width: 768px) {
-  h2 {
-    text-align: center;
-    font-size: 2em;
-  }
-  h3 {
-    text-align: center;
-    font-size: 1.2em;
-  }
-  p {
-    text-align: center;
-    font-size: 1em;
-  }
-  .vidio {
-    padding: 10px;
-  }
-}
-.slider-box {
-  padding: 20px;
-  background-color: #f9f9f9;
-  overflow: hidden;
-}
-.slider-box .carrusel::-webkit-scrollbar {
-  display: none;
-}
-.slider-box .carrusel {
-  display: flex;
-  justify-content: space-around;
-  gap: 10px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-}
-.slider-box .carrusel .elemento {
-  flex: 0 0 auto;
-  width: 300px;
-}
-.slider-box .carrusel .elemento img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-@media (max-width: 768px) {
-  .elemento {
-    width: 250px;
-  }
-}
-@media (max-width: 480px) {
-  .elemento {
-    width: 200px;
-  }
-}
-.internacion {
-  padding: 20px;
-  margin-top: 100px;
-  background-color: #f0f0f0;
-}
-.internacion .internacion-cajas {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-.internacion .internacion-cajas h2 {
-  color: #3482db;
-  font-size: 2em;
-  margin-bottom: 10px;
-}
-.internacion .internacion-cajas h3 {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 20px;
-  margin: 10px 0;
-}
-.internacion .internacion-cajas p {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 0.9em;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-.internacion .img-inter {
-  margin-left: 20%;
-  width: 60%;
-  height: auto;
-  border-radius: 8px;
-}
-
-@media (max-width: 768px) {
-  h2 {
-    font-size: 1.5em;
-  }
-  h3 {
-    font-size: 1.2em;
-  }
-  p {
-    font-size: 1em;
-  }
-  .internacion-cajas {
-    padding: 15px;
-  }
-}
-@media (max-width: 480px) {
-  h2 {
-    font-size: 1.3em;
-  }
-  h3 {
-    font-size: 1.1em;
-  }
-  p {
-    font-size: 0.9em;
-  }
-}
-.cirugia {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 300px;
-  background-image: url(../img/cirugia.jpg);
-  background-repeat: round;
+.bloque + .galeria {
   margin-top: 50px;
 }
-.cirugia h2 {
-  font-size: 2em;
-  color: #fff;
-  text-align: center;
-  padding-bottom: 25px;
-  padding-top: 15px;
-  text-shadow: 1px 1px 10px 1px 1px 10px black;
+.galeria img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.35s;
 }
-.cirugia p {
-  color: #fff;
-  font-size: 0.9em;
-  text-align: center;
-  padding-left: 50px;
-  padding-right: 50px;
+.galeria img:hover {
+  transform: scale(1.03);
 }
 
-.trauma {
-  padding: 20px;
-  background-color: #f9f9f9;
-  max-width: 800px;
-  margin: 0 auto;
-  margin-top: 100px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-bottom: 100px;
+.cirugia {
+  padding: 110px 0;
+  background: linear-gradient(rgba(20, 40, 70, 0.78), rgba(20, 40, 70, 0.78)), url(../img/cirugia.jpg) center/cover no-repeat fixed;
+  color: #fff;
+  text-align: center;
 }
-.trauma .trauma-uno {
-  font-size: 0.9em;
-  color: rgba(62, 62, 63, 0.9921568627);
-  margin-bottom: 20px;
+.cirugia__texto {
+  max-width: 760px;
 }
-.trauma .trauma-img {
-  margin-left: 15%;
-  width: 70%;
-  height: auto;
-  border-radius: 8px;
+.cirugia .etiqueta {
+  color: #f2b83b;
 }
-.trauma .trauma-dos {
-  padding-top: 15px;
-  padding-bottom: 15px;
-  margin-left: 45px;
+.cirugia h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 18px;
+}
+
+.especialistas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 20px;
+  list-style: none;
+  margin-top: 24px;
+}
+.especialistas li {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  gap: 10px;
+  font-weight: 500;
 }
-.trauma .trauma-dos ul {
-  list-style-type: none;
-  padding: 0;
-}
-.trauma .trauma-dos ul li {
-  list-style: disc;
-  color: rgba(62, 62, 63, 0.9921568627);
-  margin: 5px 0;
-  font-size: 0.9em;
+.especialistas li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f2b83b;
+  flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
-  .trauma-uno h3 {
-    font-size: 1.5em;
+@media (max-width: 755px) {
+  .accesos__grilla,
+  .bloque {
+    grid-template-columns: 1fr;
   }
-  .trauma-uno p {
-    font-size: 1em;
+  .accesos {
+    background: #fff;
+    padding-top: 25px;
   }
-  .trauma-dos li {
-    font-size: 1em;
+  .bloque {
+    gap: 30px;
   }
-}
-@media (max-width: 480px) {
-  .trauma-uno h3 {
-    font-size: 1.3em;
+  .bloque--invertido .bloque__media {
+    order: 0;
   }
-  .trauma-uno p {
-    font-size: 0.9em;
+  .galeria {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
-  .trauma-dos li {
-    font-size: 0.9em;
+  .cirugia {
+    background-attachment: scroll;
+    padding: 80px 0;
   }
 }
 .calidad {
