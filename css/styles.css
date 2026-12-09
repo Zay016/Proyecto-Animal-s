@@ -729,146 +729,106 @@ a {
     padding: 80px 0;
   }
 }
-.calidad {
-  height: 340px;
-  padding: 20px;
-  background-color: #f9f9f9;
-  background-image: url(../img/bulldogmedi.png);
-  background-repeat: no-repeat;
-  background-position-y: 100%;
-  background-position-x: 90%;
-  margin: 0 auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.portada-pagina__img--ancha {
+  width: min(50%, 480px);
 }
 
-.calidadh {
-  padding-top: 65px;
-  padding-left: 15px;
-  width: 60%;
-  color: #3482db;
-  font-size: 2em;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-
-.calidadp {
+.linea {
   display: flex;
-  padding-left: 15px;
-  color: rgba(62, 62, 63, 0.9921568627);
-  width: 43%;
-  font-size: 0.9em;
-  line-height: 1.5;
-}
-
-@media (max-width: 800px) {
-  .calidad {
-    padding: 20px;
-    background-image: none;
-  }
-  .calidadh {
-    font-size: 2em;
-  }
-  .calidadp {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    font-size: 0.9em;
-  }
-}
-@media (max-width: 480px) {
-  .calidad {
-    background-image: none;
-  }
-  .calidadh {
-    width: 90%;
-    font-size: 1em;
-  }
-  .calidadp {
-    width: 90%;
-    font-size: 0.5em;
-  }
-}
-.produc {
-  background-color: #3482db;
-  margin-bottom: 100px;
-  padding-bottom: 50px;
-}
-
-.farma-pet {
-  display: flex;
-  margin-top: 100px;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: 20px;
-  padding: 20px;
+  margin-bottom: 35px;
 }
-.farma-pet .antiparasitaria {
-  text-align: center;
-  flex: 1 1 100%;
+.linea__icono {
+  width: 70px;
+  height: 70px;
+  padding: 14px;
+  border-radius: 20px;
+  background: #3482db;
+  box-shadow: 0 10px 20px rgba(52, 130, 219, 0.3);
+}
+.linea h2 {
+  font-size: 1.8rem;
+}
+.linea p {
+  color: #5d6470;
+}
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.producto {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid #e6edf5;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.producto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(31, 61, 102, 0.12);
+}
+.producto__img {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  background: #f4f6f9;
+  border-radius: 12px;
   margin-bottom: 20px;
-}
-
-.antiparasitaria img {
-  max-width: 100px;
-  height: auto;
-}
-
-.antiparasitaria p {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 2em;
-  margin-top: 10px;
-}
-
-.parasito {
-  flex: 1 1 calc(33.333% - 20px);
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   padding: 15px;
-  text-align: center;
 }
-.parasito .parasito-h2 {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 2em;
-  margin-bottom: 10px;
+.producto__img img {
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
-.parasito .parasito-p {
-  color: rgba(62, 62, 63, 0.9921568627);
-  font-size: 0.9em;
-  line-height: 1.5;
-  margin-bottom: 10px;
+.producto h3 {
+  font-size: 1.15rem;
+  color: #1f5fa8;
+  margin-bottom: 6px;
 }
-.parasito .parasito img {
-  max-width: 60%;
-  height: auto;
-  margin-top: 10px;
-  border-radius: 8px;
+.producto p {
+  color: #5d6470;
+  font-size: 0.93rem;
 }
 
-@media (max-width: 768px) {
-  .parasito {
-    flex: 1 1 calc(50% - 20px);
-  }
-  .antiparasitaria p {
-    font-size: 1.2em;
+.aviso {
+  background: #f2b83b;
+  padding: 35px 0;
+}
+.aviso__caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.aviso__caja p {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.aviso .boton {
+  background: #2b2d33;
+  border-color: #2b2d33;
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .productos {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 480px) {
-  .parasito {
-    flex: 1 1 100%;
+@media (max-width: 755px) {
+  .productos {
+    grid-template-columns: 1fr;
   }
-  .antiparasitaria img {
-    max-width: 80px;
-  }
-  .antiparasitaria p {
-    font-size: 1em;
-  }
-  .parasito-h2 {
-    font-size: 1.2em;
-  }
-  .parasito-p {
-    font-size: 0.9em;
+  .aviso__caja {
+    justify-content: center;
+    text-align: center;
   }
 }
 .sabemos-por {
