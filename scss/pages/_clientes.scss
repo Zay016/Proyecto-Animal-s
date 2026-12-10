@@ -1,155 +1,67 @@
-.sabemos-por {
-    padding: 20px;
-    background-color: #f9f9f9;
-    background-image: url(../img/labradormarron.png);
-    background-repeat: no-repeat;
-    background-position-x: 100%;
-    background-position-y: 100%;
-    margin: 0 auto;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.pacientes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
 
-    h1{
-        width: 55%;
-        color: #3482db;
-        font-size: $tamaño-titulo;
-        margin-left: 25px;
-        margin-top: 10px;
-        margin-bottom: 30px;
+.paciente {
+    position: relative;
+    border-radius: $radio;
+    overflow: hidden;
+    box-shadow: $sombra;
+    background: $blanco;
+
+    img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        transition: transform 0.4s;
+    }
+
+    &:hover img {
+        transform: scale(1.06);
+    }
+
+    &__cuerpo {
+        padding: 20px 22px 24px;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+        color: $azul-oscuro;
+        margin-bottom: 6px;
     }
 
     p {
-        margin-left: 25px;
-        color: rgba(62, 62, 63, 0.9921568627);
-        width: 52%;
-        font-size: $tamaño-parrafo;
-        line-height: 1.8;
-    }
-}
-// Media Queries para Responsividad 
-@media (max-width: 768px) {
-
-    .sabemos-por {
-        background-image: none;
-    }
-
-    h1 {
-        font-size: 1.5em;
-    }
-
-    p {
-        font-size: 1em;
-    }
-}
-// Media Queries para Responsividad 
-@media (max-width: 480px) {
-    .h {
-        font-size: 1.3em;
-    }
-
-    p {
-        font-size: 0.9em;
-    }
-}
-
-.caja {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px;
-    margin-top: 100px;
-
-    .caja-div {
-        background-color: rgba(62, 62, 63, 0.9921568627);
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        padding: 15px;
-        text-align: center;
-        flex: 1 1 calc(10% - 10px);
-
-        img {
-            min-width: 100%;
-            height: auto;
-            border-radius: 8px;
-        }
-
-        h3 {
-            color: #fff;
-            font-size: $tamaño-intermedio;
-            margin: 10px 0;
-        }
-
-        p {
-            color: #fff;
-            font-size: $tamaño-parrafo;
-            line-height: 1.5;
-        }
-    }
-}
-//Media Queries para Responsividad 
-@media (max-width: 768px) {
-    .caja-div {
-        flex: 1 1 calc(45% - 20px);
-    }
-}
-// Media Queries para Responsividad 
-@media (max-width: 480px) {
-    .caja-div {
-        flex: 1 1 100%;
-    }
-
-    h2 {
-        font-size: 1.2em;
-    }
-
-    p {
-        font-size: 0.9em;
+        color: $gris;
+        font-size: 0.93rem;
     }
 }
 
 .sabemos {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
     text-align: center;
-    padding: 20px;
-    background-color: #f9f9f9;
-    margin-top: 100px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 780px;
 
-    h2{
-        color: #3482db;
-        font-size: $tamaño-titulo;
-        margin-bottom: 15px;
-        text-align: center;
+    h2 {
+        font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+        margin-bottom: 18px;
+        color: $azul-oscuro;
     }
-    
+
     p {
-        color: rgba(62, 62, 63, 0.9921568627);
-        width: 80%;
-        font-size: $tamaño-parrafo;
-        line-height: 1.5;
+        color: $gris;
+        margin-bottom: 30px;
     }
 }
-// Media Queries para Responsividad 
-@media (max-width: 768px) {
-    h3 {
-        font-size: 1.5em;
-    }
 
-    p {
-        font-size: 1em;
+@media (max-width: $tablet) {
+    .pacientes {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
-// Media Queries para Responsividad 
-@media (max-width: 480px) {
-    h3 {
-        font-size: 1.3em;
-    }
 
-    p {
-        font-size: 0.9em;
+@media (max-width: $celu) {
+    .pacientes {
+        grid-template-columns: 1fr;
     }
 }

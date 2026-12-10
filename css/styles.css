@@ -831,138 +831,63 @@ a {
     text-align: center;
   }
 }
-.sabemos-por {
-  padding: 20px;
-  background-color: #f9f9f9;
-  background-image: url(../img/labradormarron.png);
-  background-repeat: no-repeat;
-  background-position-x: 100%;
-  background-position-y: 100%;
-  margin: 0 auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-.sabemos-por h1 {
-  width: 55%;
-  color: #3482db;
-  font-size: 2em;
-  margin-left: 25px;
-  margin-top: 10px;
-  margin-bottom: 30px;
-}
-.sabemos-por p {
-  margin-left: 25px;
-  color: rgba(62, 62, 63, 0.9921568627);
-  width: 52%;
-  font-size: 0.9em;
-  line-height: 1.8;
+.pacientes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
 }
 
-@media (max-width: 768px) {
-  .sabemos-por {
-    background-image: none;
-  }
-  h1 {
-    font-size: 1.5em;
-  }
-  p {
-    font-size: 1em;
-  }
+.paciente {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(31, 61, 102, 0.12);
+  background: #fff;
 }
-@media (max-width: 480px) {
-  .h {
-    font-size: 1.3em;
-  }
-  p {
-    font-size: 0.9em;
-  }
+.paciente img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.4s;
 }
-.caja {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px;
-  margin-top: 100px;
+.paciente:hover img {
+  transform: scale(1.06);
 }
-.caja .caja-div {
-  background-color: rgba(62, 62, 63, 0.9921568627);
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 15px;
-  text-align: center;
-  flex: 1 1 calc(10% - 10px);
+.paciente__cuerpo {
+  padding: 20px 22px 24px;
 }
-.caja .caja-div img {
-  min-width: 100%;
-  height: auto;
-  border-radius: 8px;
+.paciente h3 {
+  font-size: 1.3rem;
+  color: #1f5fa8;
+  margin-bottom: 6px;
 }
-.caja .caja-div h3 {
-  color: #fff;
-  font-size: 1.2em;
-  margin: 10px 0;
-}
-.caja .caja-div p {
-  color: #fff;
-  font-size: 0.9em;
-  line-height: 1.5;
+.paciente p {
+  color: #5d6470;
+  font-size: 0.93rem;
 }
 
-@media (max-width: 768px) {
-  .caja-div {
-    flex: 1 1 calc(45% - 20px);
-  }
-}
-@media (max-width: 480px) {
-  .caja-div {
-    flex: 1 1 100%;
-  }
-  h2 {
-    font-size: 1.2em;
-  }
-  p {
-    font-size: 0.9em;
-  }
-}
 .sabemos {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
   text-align: center;
-  padding: 20px;
-  background-color: #f9f9f9;
-  margin-top: 100px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  max-width: 780px;
 }
 .sabemos h2 {
-  color: #3482db;
-  font-size: 2em;
-  margin-bottom: 15px;
-  text-align: center;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  margin-bottom: 18px;
+  color: #1f5fa8;
 }
 .sabemos p {
-  color: rgba(62, 62, 63, 0.9921568627);
-  width: 80%;
-  font-size: 0.9em;
-  line-height: 1.5;
+  color: #5d6470;
+  margin-bottom: 30px;
 }
 
-@media (max-width: 768px) {
-  h3 {
-    font-size: 1.5em;
-  }
-  p {
-    font-size: 1em;
+@media (max-width: 1000px) {
+  .pacientes {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 480px) {
-  h3 {
-    font-size: 1.3em;
-  }
-  p {
-    font-size: 0.9em;
+@media (max-width: 755px) {
+  .pacientes {
+    grid-template-columns: 1fr;
   }
 }
 .contactos {
