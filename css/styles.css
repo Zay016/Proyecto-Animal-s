@@ -890,127 +890,128 @@ a {
     grid-template-columns: 1fr;
   }
 }
-.contactos {
-  height: 250px;
-  background-color: #f0c44c;
-  background-image: url(../img/bulldog.png);
-  background-position-x: 70%;
-  background-position-y: 65%;
-  padding: 20px;
-  text-align: center;
-  background-repeat: no-repeat;
+.portada-pagina--amarilla {
+  background: linear-gradient(120deg, #f5c75e, #f2b83b);
+  color: #2b2d33;
+}
+.portada-pagina--amarilla .portada-pagina__texto span {
+  color: #1f5fa8;
+}
+
+.portada-pagina__img--chica {
+  width: min(28%, 200px);
+}
+
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+.contacto__info {
+  display: grid;
+  gap: 16px;
+}
+
+.info {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #e8f2fc;
+  border-left: 4px solid #3482db;
+}
+.info h3 {
+  font-size: 1.05rem;
+  color: #1f5fa8;
+  margin-bottom: 4px;
+}
+.info p {
+  color: #5d6470;
+  font-size: 0.93rem;
+}
+
+.formulario {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(31, 61, 102, 0.12);
+  padding: 35px;
+}
+.formulario h2 {
+  font-size: 1.6rem;
+  margin-bottom: 25px;
+}
+.formulario__grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  margin-bottom: 25px;
+}
+
+.campo {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  gap: 6px;
 }
-.contactos h1 {
-  color: rgba(62, 62, 63, 0.9921568627);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 2em;
-  margin: 0;
+.campo--entero {
+  grid-column: 1/-1;
 }
-
-.contacot-seccion {
-  padding: 20px;
-  margin: 0 auto;
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-.contacot-seccion .contacto-uno {
-  color: rgba(62, 62, 63, 0.9921568627);
-  margin-top: 100px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  text-align: center;
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 11px 14px;
+  border: 1.5px solid #d9e1ea;
+  border-radius: 10px;
+  background: #f4f6f9;
+  transition: border-color 0.2s, background 0.2s;
 }
-.contacot-seccion h3 {
-  font-size: 1.2em;
-  margin-bottom: 10px;
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: #3482db;
+  background: #fff;
 }
-.contacot-seccion p {
-  font-size: 0.9em;
-  line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2em;
-    padding-right: 150px;
-  }
-  .contacto-uno h3 {
-    font-size: 1.5em;
-  }
-  .contacto-uno p {
-    font-size: 1em;
-  }
-}
-@media (max-width: 480px) {
-  .texcontacto {
-    font-size: 1.5em;
-  }
-  .contacto-uno h3 {
-    font-size: 1.3em;
-  }
-  .contacto-uno p {
-    font-size: 0.9em;
-  }
-}
-.fomulario {
-  margin-top: 100px;
-  margin-bottom: 100px;
+.campo textarea {
+  resize: vertical;
 }
 
-.fomulario h3 {
-  padding-left: 150px;
-  font-size: 25px;
-  color: rgba(62, 62, 63, 0.9921568627);
+.mapa {
+  margin-top: 50px;
 }
-
-.fomulario label {
-  display: flex;
-  margin-left: 150px;
-  margin-top: 10px;
-}
-
-.fomulario input,
-.fomulario textarea,
-.fomulario select {
-  margin-left: 150px;
-  width: 60%;
-  padding: 8px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.fomulario input[type=submit] {
-  background-color: #f0c44c;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-.fomulario input[type=submit]:hover {
-  background-color: #f0c44c;
-}
-
-.map-container {
-  position: relative;
+.mapa iframe {
+  display: block;
   width: 100%;
-  padding-top: 20%;
-  overflow: hidden;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.map-container iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  height: 380px;
   border: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(31, 61, 102, 0.12);
+  background: #f4f6f9;
+}
+
+@media (max-width: 1000px) {
+  .contacto {
+    grid-template-columns: 1fr;
+  }
+  .contacto__info {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 755px) {
+  .contacto__info,
+  .formulario__grilla {
+    grid-template-columns: 1fr;
+  }
+  .formulario {
+    padding: 25px 20px;
+  }
+  .portada-pagina__img--chica {
+    width: 40%;
+  }
 }
 
 /*# sourceMappingURL=styles.css.map */

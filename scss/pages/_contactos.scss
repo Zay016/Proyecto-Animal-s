@@ -1,132 +1,137 @@
-.contactos {
-    height: 250px;
-    background-color: #f0c44c;
-    background-image: url(../img/bulldog.png);
-    background-position-x: 70%;
-    background-position-y: 65%;
-    padding: 20px;
-    text-align: center;
-    background-repeat: no-repeat;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.portada-pagina--amarilla {
+    background: linear-gradient(120deg, #f5c75e, $amarillo);
+    color: $oscuro;
 
-    h1 {
-        color: rgba(62, 62, 63, 0.9921568627);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: $tamaño-titulo;
-        margin: 0;
+    .portada-pagina__texto span {
+        color: $azul-oscuro;
     }
 }
 
-.contacot-seccion {
-    padding: 20px;
-    margin: 0 auto;
+.portada-pagina__img--chica {
+    width: min(28%, 200px);
+}
 
-    .contacto-uno {
-        color: rgba(62, 62, 63, 0.9921568627);
-        margin-top: 100px;
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        padding: 20px;
-        text-align: center;
+.contacto {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: start;
+
+    &__info {
+        display: grid;
+        gap: 16px;
     }
+}
+
+.info {
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: $azul-claro;
+    border-left: 4px solid $azul;
 
     h3 {
-        font-size: $tamaño-intermedio;
-        margin-bottom: 10px;
+        font-size: 1.05rem;
+        color: $azul-oscuro;
+        margin-bottom: 4px;
     }
 
     p {
-        font-size: $tamaño-parrafo;
-        line-height: 1.5;
-    }
-}
-// Media Queries para Responsividad 
-@media (max-width: 768px) {
-    h1 {
-        font-size: 2em;
-        padding-right: 150px;
-    }
-
-    .contacto-uno h3 {
-        font-size: 1.5em;
-    }
-
-    .contacto-uno p {
-        font-size: 1em;
-    }
-}
-// Media Queries para Responsividad 
-@media (max-width: 480px) {
-    .texcontacto {
-        font-size: 1.5em;
-    }
-
-    .contacto-uno h3 {
-        font-size: 1.3em;
-    }
-
-    .contacto-uno p {
-        font-size: 0.9em;
+        color: $gris;
+        font-size: 0.93rem;
     }
 }
 
-.fomulario {
-    margin-top: 100px;
-    margin-bottom: 100px;
+.formulario {
+    background: $blanco;
+    border-radius: $radio;
+    box-shadow: $sombra;
+    padding: 35px;
+
+    h2 {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+    }
+
+    &__grilla {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 20px;
+        margin-bottom: 25px;
+    }
 }
 
-.fomulario h3 {
-    padding-left: 150px;
-    font-size: 25px;
-    color: rgba(62, 62, 63, 0.9921568627);
-}
-
-.fomulario label {
+.campo {
     display: flex;
-    margin-left: 150px;
-    margin-top: 10px;
+    flex-direction: column;
+    gap: 6px;
+
+    &--entero {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+        font: inherit;
+        font-size: 0.95rem;
+        padding: 11px 14px;
+        border: 1.5px solid #d9e1ea;
+        border-radius: 10px;
+        background: $gris-claro;
+        transition: border-color 0.2s, background 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: $azul;
+            background: $blanco;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+    }
 }
 
-.fomulario input,
-.fomulario textarea,
-.fomulario select {
-    margin-left: 150px;
-    width: 60%;
-    padding: 8px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+.mapa {
+    margin-top: 50px;
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 380px;
+        border: 0;
+        border-radius: $radio;
+        box-shadow: $sombra;
+        background: $gris-claro;
+    }
 }
 
-.fomulario input[type=submit] {
-    background-color: #f0c44c;
-    color: white;
-    border: none;
-    cursor: pointer;
+@media (max-width: $tablet) {
+    .contacto {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto__info {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
-.fomulario input[type=submit]:hover {
-    background-color: #f0c44c;
-}
+@media (max-width: $celu) {
+    .contacto__info,
+    .formulario__grilla {
+        grid-template-columns: 1fr;
+    }
 
-.map-container {
-    position: relative;
-    width: 100%;
-    padding-top: 20%;
-    overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
+    .formulario {
+        padding: 25px 20px;
+    }
 
-.map-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+    .portada-pagina__img--chica {
+        width: 40%;
+    }
 }
