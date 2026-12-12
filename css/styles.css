@@ -668,7 +668,7 @@ a {
 
 .cirugia {
   padding: 110px 0;
-  background: linear-gradient(rgba(20, 40, 70, 0.78), rgba(20, 40, 70, 0.78)), url(../img/cirugia.jpg) center/cover no-repeat fixed;
+  background: linear-gradient(rgba(20, 40, 70, 0.78), rgba(20, 40, 70, 0.78)), url(../img/cirugia.jpg) center/cover no-repeat;
   color: #fff;
   text-align: center;
 }
@@ -725,10 +725,24 @@ a {
     gap: 8px;
   }
   .cirugia {
-    background-attachment: scroll;
     padding: 80px 0;
   }
 }
+.portada-pagina--clara {
+  background: linear-gradient(120deg, #e8f2fc, #fff);
+  color: #2b2d33;
+}
+.portada-pagina--clara .portada-pagina__texto span {
+  color: #3482db;
+}
+.portada-pagina--clara .portada-pagina__texto p {
+  color: #5d6470;
+  opacity: 1;
+}
+.portada-pagina--clara .portada-pagina__img {
+  filter: none;
+}
+
 .portada-pagina__img--ancha {
   width: min(50%, 480px);
 }
@@ -781,7 +795,8 @@ a {
   padding: 15px;
 }
 .producto__img img {
-  max-height: 100%;
+  max-height: 150px;
+  width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
 }

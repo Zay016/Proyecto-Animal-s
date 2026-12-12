@@ -99,7 +99,7 @@
     padding: 110px 0;
     background:
         linear-gradient(rgba(20, 40, 70, 0.78), rgba(20, 40, 70, 0.78)),
-        url(../img/cirugia.jpg) center / cover no-repeat fixed;
+        url(../img/cirugia.jpg) center / cover no-repeat;
     color: $blanco;
     text-align: center;
 
@@ -165,9 +165,7 @@
         gap: 8px;
     }
 
-    // en celu el fixed hace cosas raras
     .cirugia {
-        background-attachment: scroll;
         padding: 80px 0;
     }
 }

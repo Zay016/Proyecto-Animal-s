@@ -1,3 +1,22 @@
+// la foto de los perros tiene fondo blanco, por eso esta portada va clara
+.portada-pagina--clara {
+    background: linear-gradient(120deg, $azul-claro, $blanco);
+    color: $oscuro;
+
+    .portada-pagina__texto span {
+        color: $azul;
+    }
+
+    .portada-pagina__texto p {
+        color: $gris;
+        opacity: 1;
+    }
+
+    .portada-pagina__img {
+        filter: none;
+    }
+}
+
 .portada-pagina__img--ancha {
     width: min(50%, 480px);
 }
@@ -54,7 +73,8 @@
         padding: 15px;
 
         img {
-            max-height: 100%;
+            max-height: 150px;
+            width: auto;
             object-fit: contain;
             mix-blend-mode: multiply;
         }
